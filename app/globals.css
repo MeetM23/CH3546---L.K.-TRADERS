@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@custom-variant lang-ta (&:lang(ta));
+
+@theme {
+  --color-forest: #19452f;
+  --color-deep: #102e20;
+  --color-olive: #687b4c;
+  --color-gold: #b99a54;
+  --color-ivory: #f5f3e9;
+  --color-charcoal: #252923;
+  --color-line: #d5d4c5;
+
+  --font-sans: var(--font-body), var(--font-tamil), system-ui, sans-serif;
+  --font-serif: var(--font-heading), var(--font-tamil), Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    line-height: 1.6;
+  }
+
+  /* Tamil glyphs are taller and words longer, so they need more leading. */
+  :lang(ta) body {
+    line-height: 1.8;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .grid-12 {
+    display: grid;
+    column-gap: clamp(1rem, 2vw, 2rem);
+
+    @variant lg {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+
+  /* Type scale. Four heading sizes, one lead size, one label. */
+  .display,
+  .h1,
+  .h2,
+  .h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  .display {
+    font-size: clamp(2.65rem, 12vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+
+    @variant lg {
+      font-size: clamp(4rem, 6.6vw, 6.75rem);
+    }
+  }
+
+  .h1 {
+    font-size: clamp(2.6rem, 1.5rem + 4vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+
+  .h2 {
+    font-size: clamp(2.1rem, 1.45rem + 2.4vw, 3.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+  }
+
+  .h3 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+    line-height: 1.15;
+  }
+
+  .label {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .lead {
+    font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .display:lang(ta) {
+    font-size: clamp(2rem, 9.4vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: 0;
+
+    @variant lg {
+      font-size: clamp(2.75rem, 4.6vw, 4.75rem);
+    }
+  }
+
+  .h1:lang(ta) {
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.6rem);
+    font-weight: 600;
+    line-height: 1.32;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .h2:lang(ta) {
+    font-size: clamp(1.6rem, 1.15rem + 1.6vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.36;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .h3:lang(ta) {
+    font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+  }
+
+  .lead:lang(ta) {
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+    line-height: 1.75;
+  }
+
+  /*
+   * The hero photograph is cropped to the L of the monogram: a stem on the
+   * left, a foot along the bottom, and the headline standing where the K does.
+   */
+  .hero {
+    --stem: 44%;
+    --foot: 36%;
+  }
+
+  @variant lg {
+    .hero-photo {
+      clip-path: polygon(
+        0 0,
+        var(--stem) 0,
+        var(--stem) calc(100% - var(--foot)),
+        100% calc(100% - var(--foot)),
+        100% 100%,
+        0 100%
+      );
+    }
+  }
+}
+
+:root {
+  --gutter: clamp(1.25rem, 4.4vw, 4rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
