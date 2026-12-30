@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/brand/Logo";
+import { Graphic } from "@/components/graphics/Graphic";
 import { ButtonLink } from "@/components/ui/Button";
 import { fontVariables } from "@/lib/fonts";
 import { localePath, locales } from "@/lib/i18n";
@@ -13,7 +14,11 @@ export default function GlobalNotFound() {
   return (
     <html lang="en" className={fontVariables}>
       <body className="font-sans antialiased">
-        <main className="flex min-h-svh flex-col bg-deep text-ivory">
+        <main className="relative isolate flex min-h-svh flex-col overflow-clip bg-deep text-ivory">
+          <Graphic
+            name="kolam"
+            className="draw-now absolute right-[-12%] bottom-[-26%] -z-10 w-[70%] max-w-xl text-olive/70 md:w-[46%]"
+          />
           <div className="wrap py-6">
             <Logo className="h-11" />
           </div>

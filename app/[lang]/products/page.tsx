@@ -1,3 +1,4 @@
+import { Graphic, ProductMark } from "@/components/graphics/Graphic";
 import { ContactCta } from "@/components/shared/ContactCta";
 import { Photo } from "@/components/ui/Photo";
 import { ProductEnquiry } from "@/components/ui/ProductEnquiry";
@@ -83,24 +84,49 @@ export default async function ProductsPage() {
           src={images.regularTray}
           alt={copy.imageAlts.regular}
           sizes="(min-width: 1024px) 67vw, 100vw"
-          className="aspect-square sm:aspect-4/3 lg:order-2 lg:col-span-8 lg:aspect-auto lg:min-h-[44rem]"
+          className="aspect-square rounded-bl-[30%] sm:aspect-4/3 lg:order-2 lg:col-span-8 lg:aspect-auto lg:min-h-[44rem] lg:rounded-bl-[14rem]"
         />
         <div className="flex flex-col gap-6 px-[var(--gutter)] pt-8 lg:order-1 lg:col-span-4 lg:justify-between lg:gap-12 lg:pt-0 lg:pr-[3vw]">
-          <h2 className="h2 text-forest">{products.regular.name}</h2>
+          <div>
+            <ProductMark id="regular" className="mb-3 text-olive lg:hidden" />
+            <span aria-hidden="true" className="h3 mb-3 hidden text-olive tabular-nums lg:block">
+              01
+            </span>
+            <h2 className="h2 text-forest">{products.regular.name}</h2>
+            <Graphic name="wholeLarge" className="mt-8 hidden w-full text-gold lg:block" />
+          </div>
           <ProductNotes id="regular" />
         </div>
       </article>
 
       {/* Broken: smaller picture, and the words do more of the work. */}
-      <article id="broken" className="wrap grid-12 items-start gap-y-8 py-20 lg:py-36">
-        <h2 className="h1 text-forest lg:col-span-12 lg:mb-6">{products.broken.name}</h2>
-        <Photo
-          src={images.brokenClose}
-          alt={copy.imageAlts.broken}
-          sizes="(min-width: 1024px) 40vw, 70vw"
-          className="-order-1 mr-[30%] aspect-4/3 lg:order-none lg:col-span-5 lg:mr-0 lg:aspect-5/4"
-        />
-        <ProductNotes id="broken" className="lg:col-span-5 lg:col-start-7" />
+      <article id="broken" className="relative isolate overflow-x-clip">
+        <div className="wrap grid-12 items-start gap-y-8 py-20 lg:py-36">
+          <div className="lg:col-span-6 lg:mb-6">
+            <ProductMark id="broken" className="mb-3 text-olive lg:hidden" />
+            <span aria-hidden="true" className="h3 mb-3 hidden text-olive tabular-nums lg:block">
+              02
+            </span>
+            <h2 className="h1 text-forest">{products.broken.name}</h2>
+          </div>
+          <Graphic
+            name="brokenLarge"
+            className="hidden self-end text-gold lg:col-span-5 lg:col-start-7 lg:mb-6 lg:block"
+          />
+          <div className="relative -order-1 mr-[30%] lg:order-none lg:col-span-5 lg:mr-0">
+            <div className="absolute top-[14%] right-[-30%] -z-10 w-[92%] lg:top-auto lg:right-auto lg:bottom-[-24%] lg:left-[-24%] lg:w-[118%]">
+              <Graphic name="plotC" className="text-leaf" />
+              <Graphic name="contoursC" className="draw absolute inset-0 text-olive/60" />
+            </div>
+            <Photo
+              src={images.brokenClose}
+              alt={copy.imageAlts.broken}
+              sizes="(min-width: 1024px) 40vw, 70vw"
+              className="aspect-4/3 lg:aspect-5/4"
+            />
+          </div>
+          <ProductNotes id="broken" className="lg:col-span-5 lg:col-start-7" />
+        </div>
       </article>
 
       {/* Black: a wide, dark still life with the notes beneath. */}
@@ -113,7 +139,14 @@ export default async function ProductsPage() {
           position="object-[50%_60%]"
         />
         <div className="wrap grid-12 gap-y-6 pt-8 lg:pt-12">
-          <h2 className="h1 text-forest lg:col-span-6">{products.black.name}</h2>
+          <div className="lg:col-span-6">
+            <ProductMark id="black" className="mb-3 text-olive lg:hidden" />
+            <span aria-hidden="true" className="h3 mb-3 hidden text-olive tabular-nums lg:block">
+              03
+            </span>
+            <h2 className="h1 text-forest">{products.black.name}</h2>
+            <Graphic name="blackLarge" className="mt-20 hidden w-[84%] text-charcoal lg:block" />
+          </div>
           <ProductNotes id="black" className="lg:col-span-5 lg:col-start-8" />
         </div>
       </article>

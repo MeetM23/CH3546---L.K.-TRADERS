@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Graphic } from "@/components/graphics/Graphic";
 import { EnquiryForm } from "@/components/ui/EnquiryForm";
 import { Photo } from "@/components/ui/Photo";
 import { site } from "@/lib/constants";
@@ -26,7 +27,12 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="wrap pt-18 lg:pt-22">
+      <section className="wrap relative isolate pt-18 lg:pt-22">
+        {/* A kolam, the pattern drawn at the doorstep to welcome whoever comes. */}
+        <Graphic
+          name="kolam"
+          className="draw-now absolute bottom-8 left-[28%] -z-10 hidden w-[20%] max-w-76 text-gold lg:block lg:lang-ta:w-[13%]"
+        />
         <div className="grid-12 gap-y-10 pt-8 pb-16 lg:pt-14 lg:pb-24">
           <h1 className="h1 text-forest lg:col-span-6">{copy.title}</h1>
           <div className="lg:col-span-6">
@@ -70,7 +76,7 @@ export default async function ContactPage() {
           alt={copy.imageAlt}
           sizes="(min-width: 1024px) 42vw, 100vw"
           position="object-[45%_50%]"
-          className="aspect-3/2 lg:col-span-5 lg:aspect-auto"
+          className="aspect-3/2 lg:col-span-5 lg:aspect-auto lg:rounded-tr-[14rem]"
         />
         <div className="px-[var(--gutter)] py-16 lg:col-span-7 lg:py-24 lg:pl-[6vw]">
           <h2 className="h2 mb-9 text-forest">{copy.formTitle}</h2>

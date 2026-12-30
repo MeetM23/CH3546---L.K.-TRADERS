@@ -10,6 +10,9 @@
   --color-ivory: #f5f3e9;
   --color-charcoal: #252923;
   --color-line: #d5d4c5;
+  /* Tints of ivory and olive, for shapes that sit behind text. */
+  --color-husk: #e9e6d6;
+  --color-leaf: #d6dac3;
 
   --font-sans: var(--font-body), var(--font-tamil), system-ui, sans-serif;
   --font-serif: var(--font-heading), var(--font-tamil), Georgia, serif;
@@ -150,31 +153,118 @@
     line-height: 1.75;
   }
 
-  /*
-   * The hero photograph is cropped to the L of the monogram: a stem on the
-   * left, a foot along the bottom, and the headline standing where the K does.
-   */
-  .hero {
-    --stem: 44%;
-    --foot: 36%;
+  /* Decorative drawings from public/graphics. See components/graphics/Graphic.tsx. */
+  .graphic {
+    display: block;
+    pointer-events: none;
+    background: currentColor;
+    -webkit-mask: var(--graphic) center / 100% 100% no-repeat;
+    mask: var(--graphic) center / 100% 100% no-repeat;
+
+    @media (forced-colors: active) {
+      visibility: hidden;
+    }
   }
 
-  @variant lg {
-    .hero-photo {
-      clip-path: polygon(
-        0 0,
-        var(--stem) 0,
-        var(--stem) calc(100% - var(--foot)),
-        100% calc(100% - var(--foot)),
-        100% 100%,
-        0 100%
-      );
+  /* A row of the four-grain shape, sized to end on a whole tile. */
+  .grain-band {
+    height: 2.75rem;
+    background: currentColor;
+    -webkit-mask: url(/graphics/accents/four-grain.svg) left center / 2.75rem 2.75rem round;
+    mask: url(/graphics/accents/four-grain.svg) left center / 2.75rem 2.75rem round;
+  }
+
+  /* Line drawings are drawn in once: on arrival, or as they scroll into view. */
+  @media (prefers-reduced-motion: no-preference) {
+    .draw-now {
+      animation: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+
+    @supports (animation-timeline: view()) {
+      .draw {
+        animation: draw linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 45%;
+      }
+    }
+  }
+
+  /*
+   * The hero. One long curve, the side of a grain of rice, crops the photograph:
+   * along its foot on phones, down its right side on wide screens. The same
+   * curve is drawn again in gold in components/home/Hero.tsx, so if the path
+   * changes here, change it there too.
+   */
+  .hero {
+    /* Width of the photograph, and where the text column starts. */
+    --hero-photo: 50%;
+    --hero-text: 54%;
+
+    @variant xl {
+      --hero-photo: 52%;
+      --hero-text: 56.5%;
+    }
+  }
+
+  .hero-photo {
+    --crop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V91C72 102 30 101 0 94Z'/%3E%3C/svg%3E");
+    -webkit-mask: var(--crop) center / 100% 100% no-repeat;
+    mask: var(--crop) center / 100% 100% no-repeat;
+
+    @variant lg {
+      --crop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H80C88 25 102 70 96.5 100H0Z'/%3E%3C/svg%3E");
+    }
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.4rem, 10.6vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.015em;
+
+    @variant lg {
+      font-size: clamp(3.25rem, 5vw, 5.5rem);
+    }
+  }
+
+  .hero-title:lang(ta) {
+    font-size: clamp(1.85rem, 8.2vw, 2.9rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0;
+
+    @variant lg {
+      font-size: clamp(2.3rem, 3.5vw, 3.9rem);
+    }
+  }
+
+  /* Small print: section identifiers and captions around the photograph. */
+  .hero-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .hero-label:lang(ta) {
+    font-size: 0.78125rem;
+    letter-spacing: 0.02em;
   }
 }
 
 :root {
   --gutter: clamp(1.25rem, 4.4vw, 4rem);
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

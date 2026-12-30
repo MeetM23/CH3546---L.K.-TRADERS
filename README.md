@@ -28,6 +28,7 @@ npm run lint
 | Any text, in either language | `lib/translations.ts` |
 | Colours and type sizes | `app/globals.css` |
 | Logo | `public/brand`, `components/brand/Logo.tsx`, `app/icon.svg` |
+| Decorative shapes | `public/graphics`, `components/graphics/Graphic.tsx` |
 | Photographs | `public/images`, `lib/images.ts`, `lib/credits.ts` |
 | Page titles and descriptions | `meta` in `lib/translations.ts` |
 
@@ -59,6 +60,23 @@ Logo files are in `public/brand`, as SVG outlines that need no font. The PNG cop
 | Charcoal | `#252923` | Body text |
 
 Headings are DM Serif Display, body text is DM Sans, and Tamil is Noto Sans Tamil. On wide screens the homepage photograph is cropped to the L of the monogram (`.hero-photo` in `app/globals.css`).
+
+### Decorative shapes
+
+The drawings in `public/graphics` are single-colour SVGs. `<Graphic name="plotA" className="w-40 text-olive" />` paints one in any brand colour, hides it from screen readers and ignores clicks.
+
+| Drawing | Idea | Used for |
+| --- | --- | --- |
+| `organic/plot-*`, `curves/contours-*` | Paddy fields seen from above | Behind photographs, filling an empty corner |
+| `grain/whole`, `broken`, `black` | The logo's grain: whole, snapped, dark | Telling the three products apart, with 01, 02, 03 |
+| `grain/paddy-ear`, `curves/steps` | Paddy ear, stepped terraces | About page |
+| `accents/sack`, `patterns/terrace` | Stamped sacks, heaped arcs | Wholesale page |
+| `accents/kolam` | The pattern drawn at a doorstep to welcome people | Contact and "page not found" pages |
+| `accents/four-grain` | Four grains meeting | Band at the foot of every page |
+
+- One main shape per section, and leave some sections with none.
+- No line drawings behind text. Solid pale shapes may sit behind it.
+- `accents/four-grain` and `patterns/terrace` come from [Shapes Gallery](https://www.shapes.gallery/). The rest were drawn for LK TRADERS.
 
 To list confirmed product specifications, fill in `specs` for the product in `lib/translations.ts`.
 

@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import { Graphic, productGrain } from "@/components/graphics/Graphic";
 import { productIds, type ProductId } from "@/lib/constants";
 import { getI18n } from "@/lib/dictionary";
 import { images } from "@/lib/images";
@@ -37,7 +38,13 @@ export async function GrainStudy() {
               />
             </div>
             <figcaption className="px-[var(--gutter)] pt-4 pb-7 sm:px-5 sm:pb-0 lg:first:pl-[var(--gutter)]">
-              <span className="block font-medium text-forest">{t.products[id].name}</span>
+              <span className="flex items-center justify-between gap-4 font-medium text-forest">
+                {t.products[id].name}
+                <Graphic
+                  name={productGrain[id]}
+                  className="w-12 text-olive transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-2 group-hover:-rotate-12"
+                />
+              </span>
               <span className="block">{grain.items[id].text}</span>
             </figcaption>
           </figure>

@@ -1,5 +1,6 @@
 import { Phone } from "lucide-react";
 import { Monogram } from "@/components/brand/Logo";
+import { Graphic } from "@/components/graphics/Graphic";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { site } from "@/lib/constants";
@@ -10,7 +11,11 @@ export async function ContactCta() {
   const { t } = await getI18n();
 
   return (
-    <section className="bg-forest text-ivory">
+    <section className="relative isolate overflow-clip bg-forest text-ivory">
+      <div className="absolute right-[-45%] bottom-[-22%] -z-10 w-[125%] lg:right-[-13%] lg:bottom-[-38%] lg:w-[60%]">
+        <Graphic name="plotA" className="text-deep" />
+        <Graphic name="contoursA" className="draw absolute inset-0 hidden text-olive/70 lg:block" />
+      </div>
       <div className="wrap grid-12 items-end gap-y-10 py-20 lg:py-28">
         <div className="lg:col-span-8">
           <h2 className="h1 max-w-[11em]">{t.cta.title}</h2>

@@ -75,7 +75,15 @@ export interface Dictionary {
   };
   products: Record<ProductId, ProductCopy>;
   home: {
-    hero: { title: [string, string]; text: string; explore: string; enquire: string; imageAlt: string };
+    hero: {
+      title: [string, string];
+      text: string;
+      explore: string;
+      enquire: string;
+      imageAlt: string;
+      /** Small print around the photograph. `range` follows the order of productIds. */
+      labels: { supply: string; trade: string; range: [string, string, string] };
+    };
     intro: { label: string; title: string; text: string; link: string; imageAlt: string };
     products: { label: string; title: string; imageAlts: Record<ProductId, string> };
     grain: { title: string; text: string; items: Record<ProductId, { text: string; imageAlt: string }> };
@@ -218,22 +226,23 @@ const en: Dictionary = {
       text: "LK TRADERS supplies regular rice, broken rice and black rice for wholesale and retail requirements.",
       explore: "Explore Our Rice",
       enquire: "Start an Enquiry",
-      imageAlt: "White rice falling in a thin stream onto a small heap on a dark wooden table",
+      imageAlt: "White rice falling in a thin stream onto a small cone and sweeping right across a matte forest green surface",
+      labels: { supply: "LK TRADERS / Rice Supply", trade: "Wholesale & Retail", range: ["Regular", "Broken", "Black"] },
     },
     intro: {
       label: "About LK TRADERS",
       title: "Built Around Quality. Focused on Supply.",
       text: "LK TRADERS is a rice trading business serving customers across wholesale and retail markets. We deal in regular rice, broken rice and black rice, with a focus on product quality, competitive pricing and lasting customer relationships.",
       link: "More about the business",
-      imageAlt: "A cotton bag stamped with the word rice, beside an open glass jar of white rice",
+      imageAlt: "An unbleached cotton bag with a rolled-down rim, filled to the brim with white rice on an ivory surface",
     },
     products: {
       label: "Our products",
       title: "Find the Rice That Fits Your Needs.",
       imageAlts: {
-        regular: "White rice heaped on a dark wooden spoon, resting on more rice",
-        broken: "Broken rice spread flat, filling the frame with small pale pieces of grain",
-        black: "A heap of black rice on a woven bamboo tray",
+        regular: "A cylindrical aged-brass rice measure heaped with a dome of white rice on an olive surface",
+        broken: "Broken white rice raked into diagonal parallel furrows under low sunlight",
+        black: "A circular disc of black rice with a single curved line parted through it on a charcoal surface",
       },
     },
     grain: {
@@ -251,13 +260,13 @@ const en: Dictionary = {
         title: "Wholesale",
         text: "Looking for rice in bulk? Connect with our team to discuss your product requirements and purchasing quantities.",
         cta: "Wholesale Enquiry",
-        imageAlt: "Four full jute sacks stacked on a wooden ledge",
+        imageAlt: "Three full, hand-stitched plain jute sacks stacked against an ivory limewashed wall in slanted sunlight",
       },
       retail: {
         title: "Retail",
         text: "Need rice for your regular requirements? Get in touch with us for product information and availability.",
         cta: "Retail Enquiry",
-        imageAlt: "Hands pouring rice from a cotton bag into a glass jar on a kitchen counter",
+        imageAlt: "A tilted aged-brass measure pouring a thin stream of white rice into a clear glass jar on an ivory surface",
       },
     },
     why: {
@@ -472,22 +481,27 @@ const ta: Dictionary = {
       text: "சாப்பாட்டு அரிசி, நொய் அரிசி, கருப்பு அரிசி. மொத்தத் தேவைக்கும் சில்லறைத் தேவைக்கும் LK TRADERS வழங்குகிறது.",
       explore: "எங்கள் அரிசியைப் பாருங்கள்",
       enquire: "விவரம் கேளுங்கள்",
-      imageAlt: "கருமையான மரப் பலகையில் சிறு குவியலாக விழும் வெள்ளை அரிசி",
+      imageAlt: "அடர் பச்சைப் பின்னணியில் மெல்லிய கோடாக விழுந்து வலப்புறம் பரவும் வெள்ளை அரிசி",
+      labels: {
+        supply: "LK TRADERS / அரிசி விநியோகம்",
+        trade: "மொத்தம், சில்லறை",
+        range: ["சாப்பாட்டு அரிசி", "நொய் அரிசி", "கருப்பு அரிசி"],
+      },
     },
     intro: {
       label: "LK TRADERS பற்றி",
       title: "தரத்தை மையமாகக் கொண்டு, விநியோகத்தில் கவனம்.",
       text: "LK TRADERS மொத்த, சில்லறைச் சந்தைகளில் அரிசி விற்கும் வணிக நிறுவனம். சாப்பாட்டு அரிசி, நொய் அரிசி, கருப்பு அரிசி ஆகிய மூன்றையும் விற்கிறோம். தரம், போட்டியான விலை, நீடித்த வாடிக்கையாளர் உறவு ஆகியவற்றில் கவனமாக இருக்கிறோம்.",
       link: "எங்கள் வணிகம் பற்றி மேலும்",
-      imageAlt: "அரிசி என்று முத்திரையிட்ட பருத்திப் பை, அருகில் வெள்ளை அரிசி உள்ள கண்ணாடி ஜாடி",
+      imageAlt: "தந்த நிறப் பின்னணியில் விளிம்பு மடித்த சலவை செய்யாத பருத்திப் பை நிறைய வெள்ளை அரிசி",
     },
     products: {
       label: "எங்கள் பொருட்கள்",
       title: "உங்கள் தேவைக்கு ஏற்ற அரிசியைத் தேர்ந்தெடுங்கள்.",
       imageAlts: {
-        regular: "அரிசிக் குவியலின் மேல் மரக்கரண்டி நிறைய வெள்ளை அரிசி",
-        broken: "படம் முழுவதும் பரப்பிய நொய் அரிசியின் சிறு துண்டுகள்",
-        black: "மூங்கில் முறத்தில் குவித்த கருப்பு அரிசி",
+        regular: "ஆலிவ் நிறப் பின்னணியில் பித்தளைப் படியில் குவித்த வெள்ளை அரிசி",
+        broken: "வெயிலில் சாய்வான வரப்புகளாக வாரப்பட்ட நொய் அரிசி",
+        black: "கரி நிறப் பின்னணியில் வட்டமாகப் பரப்பி நடுவே வளைவான கோடு இட்ட கருப்பு அரிசி",
       },
     },
     grain: {
@@ -505,13 +519,13 @@ const ta: Dictionary = {
         title: "மொத்த விற்பனை",
         text: "மொத்தமாக அரிசி தேடுகிறீர்களா? எந்த அரிசி, எவ்வளவு வேண்டும் என்று எங்களிடம் பேசுங்கள்.",
         cta: "மொத்த விலை கேளுங்கள்",
-        imageAlt: "மரப் பலகையில் ஒன்றன் மேல் ஒன்றாக அடுக்கிய நான்கு சணல் மூட்டைகள்",
+        imageAlt: "தந்த நிறச் சுவரின் முன் சாய்வான வெயிலில் அடுக்கிய மூன்று வெற்றுச் சணல் மூட்டைகள்",
       },
       retail: {
         title: "சில்லறை விற்பனை",
         text: "வழக்கமான தேவைக்கு அரிசி வேண்டுமா? என்ன அரிசி இருக்கிறது என்று எங்களைத் தொடர்பு கொண்டு கேளுங்கள்.",
         cta: "சில்லறை விலை கேளுங்கள்",
-        imageAlt: "பருத்திப் பையிலிருந்து கண்ணாடி ஜாடியில் அரிசி கொட்டும் கைகள்",
+        imageAlt: "தந்த நிறப் பின்னணியில் சாய்ந்த பித்தளைப் படியிலிருந்து கண்ணாடி ஜாடியில் விழும் வெள்ளை அரிசி",
       },
     },
     why: {

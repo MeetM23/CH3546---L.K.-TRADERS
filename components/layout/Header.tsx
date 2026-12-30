@@ -61,7 +61,7 @@ export function Header({ locale, home, items, labels }: HeaderProps) {
 
         <div className="flex items-center gap-1 sm:gap-3 xl:gap-6 2xl:gap-10">
           <nav aria-label={labels.navigation} className="hidden xl:block">
-            <ul className="flex items-center gap-5 2xl:gap-8">
+            <ul className="flex items-center gap-7 text-[0.9375rem] font-medium 2xl:gap-9">
               {items.map((item) => (
                 <li key={item.href}>
                   <Link

@@ -5,6 +5,8 @@ const variants = {
   green: "bg-forest text-ivory hover:bg-deep",
   gold: "bg-gold text-deep hover:bg-ivory",
   outline: "border border-forest text-forest hover:bg-forest hover:text-ivory",
+  /** A second action that should not compete with a green button beside it. */
+  quiet: "border border-forest/30 text-forest hover:border-forest hover:bg-forest/6",
   outlineLight: "border border-ivory/50 text-ivory hover:border-ivory hover:bg-ivory hover:text-deep",
 } as const;
 
